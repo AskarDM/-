@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مقرر علم التحوّل</title>
+    
+    <!-- Open Graph Meta Tags for Link Preview -->
+    <meta property="og:title" content="مقرر علم التحوّل - مشروع لانستر">
+    <meta property="og:description" content="استكشف سحر علم التحوّل وتعويذاته في هذا المشروع التفاعلي من مدرسة هوجورتس.">
+    <!-- Updated image URL for better link previews -->
+    <meta property="og:image" content="https://i.imgur.com/gK9pD7H.png">
+    <meta property="og:url" content="YOUR_PROJECT_SHARE_URL_HERE">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            direction: rtl;
+            background-color: #0f172a;
+            color: #e2e8f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background-color: #1a202c;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            position: relative;
+        }
+
+        .heading {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #cbd5e1;
+            margin-bottom: 0.5rem;
+        }
+
+        .sub-heading {
+            font-size: 1.5rem;
+            color: #94a3b8;
+            margin-bottom: 2rem;
+        }
+
+        .pyramid-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            padding-top: 1rem;
+        }
+
+        .pyramid-item {
+            background-color: #2d3748;
+            border: 2px solid #4a5568;
+            border-radius: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            position: relative;
+            z-index: 20;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            user-select: none;
+        }
+
+        .pyramid-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .pyramid-item-main {
+            width: 90%;
+            background-color: #1e40af;
+            color: #fff;
+            box-shadow: 0 5px 15px rgba(30, 64, 175, 0.4);
+            font-weight: 700;
+            font-size: 1.25rem;
+            position: relative;
+        }
+
+        .pyramid-item-sub {
+            width: 80%;
+            background-color: #2a4365;
+            color: #e2e8f0;
+            box-shadow: 0 3px 10px rgba(42, 67, 101, 0.3);
+            font-weight: 600;
+        }
+
+        .pyramid-item-level3 {
+            width: 70%;
+            background-color: #314b67;
+            color: #cbd5e1;
+        }
+
+        .pyramid-item-level4 {
+            width: 60%;
+            background-color: #3b5a77;
+            color: #f1f5f9;
+        }
+
+        @media (max-width: 768px) {
+            .heading {
+                font-size: 2rem;
+            }
+
+            .sub-heading {
+                font-size: 1.25rem;
+            }
+
+            .pyramid-item {
+                width: 95% !important;
+            }
+        }
+
+        .gemini-feature-container {
+            background-color: #2d3748;
+            border: 2px solid #4a5568;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            width: 100%;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .gemini-heading {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+
+        .gemini-input {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            border: 2px solid #4a5568;
+            background-color: #1a202c;
+            color: #e2e8f0;
+            margin-bottom: 1rem;
+            text-align: right;
+        }
+
+        .gemini-textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            border: 2px solid #4a5568;
+            background-color: #1a202c;
+            color: #e2e8f0;
+            margin-bottom: 1rem;
+            height: 100px;
+            resize: vertical;
+            text-align: right;
+        }
+
+        .gemini-button {
+            background-color: #1e40af;
+            color: #fff;
+            font-weight: 700;
+            padding: 0.75rem 2rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .gemini-button:hover {
+            background-color: #2d55c7;
+            box-shadow: 0 5px 15px rgba(30, 64, 175, 0.6);
+        }
+        
+        .delete-button {
+            background-color: #dc2626; /* red-600 */
+            color: #fff;
+            font-weight: 700;
+            padding: 0.75rem 2rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            margin-top: 1rem; /* Add some space from the save button */
+        }
+
+        .delete-button:hover {
+            background-color: #b91c1c; /* red-700 */
+            box-shadow: 0 5px 15px rgba(220, 38, 38, 0.6);
+        }
+
+        .gemini-result-box {
+            background-color: #1a202c;
+            border: 1px dashed #4a5568;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1.5rem;
+            min-height: 100px;
+            text-align: right;
+            line-height: 1.6;
+            overflow-wrap: break-word;
+            word-break: break-all;
+        }
+
+        .loading {
+            text-align: center;
+            color: #94a3b8;
+            font-style: italic;
+        }
+
+        .info-button {
+            position: absolute;
+            top: 200px; /* Moved down */
+            right: 20px;
+            background-color: #1e40af;
+            color: #fff;
+            font-weight: 700;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .info-button:hover {
+            background-color: #2d55c7;
+        }
+
+        .info-popup {
+            display: none;
+            position: absolute;
+            top: 240px; /* Adjusted to match new button position */
+            right: 20px;
+            background-color: #2d3748;
+            border: 2px solid #4a5568;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            z-index: 50;
+            width: 300px;
+            text-align: right;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .info-popup h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+
+        .info-popup ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .info-popup li {
+            font-size: 1rem;
+            color: #cbd5e1;
+            margin-bottom: 0.5rem;
+        }
+        
+        .speak-button {
+            background-color: #2a4365;
+            color: #fff;
+            font-weight: 700;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            margin-top: 0.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .speak-button:hover {
+            background-color: #314b67;
+            box-shadow: 0 5px 15px rgba(49, 75, 103, 0.6);
+        }
+
+        #statusDisplay {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        
+        <!-- Info Button and Popup -->
+        <button class="info-button" onclick="toggleInfo()">معلومات</button>
+        <div id="infoPopup" class="info-popup">
+            <h2>معلومات المشروع</h2>
+            <ul>
+                <li><b class="text-white">مصمم المشروع:</b> الطالب لانستر Lannister</li>
+                <li><b class="text-white">اسم المشروع:</b> علم التحول</li>
+                <li><b class="text-white">المنزل:</b> سليذرين</li>
+            </ul>
+        </div>
+
+        <div align="center">
+            <h1 class="heading">مدرسة اراميجك هوجورتس للسحر والشعوذة</h1>
+            <p class="text-xl text-gray-300 mt-2 mb-4">مشروع الطالب لانستر (Lannister Project)</p>
+            <div class="flex flex-col items-center mb-4">
+                <p class="text-lg text-gray-400 mt-2">Slytherin | سليذرين</p>
+            </div>
+            <h3 class="sub-heading">مقرر علم التحوّل</h3>
+            <p id="statusDisplay" class="mt-4 text-center hidden"></p>
+        </div>
+
+        <div class="pyramid-container">
+            <!-- المستوى 1 -->
+            <div class="pyramid-item pyramid-item-main spell-item" draggable="true" ondragstart="drag(event)">Transfiguration (علم التحوّل)</div>
+            <!-- المستوى 2 -->
+            <div class="pyramid-item pyramid-item-sub spell-item" draggable="true" ondragstart="drag(event)">Transformation (التحويل)</div>
+            <div class="pyramid-item pyramid-item-sub spell-item" draggable="true" ondragstart="drag(event)">Vanishment (الإخفاء/الاختفاء)</div>
+            <div class="pyramid-item pyramid-item-sub spell-item" draggable="true" ondragstart="drag(event)">Conjuration (الإبداع/الاستحضار)</div>
+            <div class="pyramid-item pyramid-item-sub spell-item" draggable="true" ondragstart="drag(event)">Untransfiguration (عكس التحوّل)</div>
+            <!-- المستوى 3 -->
+            <div class="pyramid-item pyramid-item-level3 spell-item" draggable="true" ondragstart="drag(event)">Human Transfiguration (التحوّل البشري)</div>
+            <div class="pyramid-item pyramid-item-level3 spell-item" draggable="true" ondragstart="drag(event)">Animagus (المتحول الحيواني)</div>
+            <div class="pyramid-item pyramid-item-level3 spell-item" draggable="true" ondragstart="drag(event)">Metamorphmagus (مغير الشكل)</div>
+            <div class="pyramid-item pyramid-item-level3 spell-item" draggable="true" ondragstart="drag(event)">Werewolf Transformation (تحول المستذئب)</div>
+            <div class="pyramid-item pyramid-item-level3 spell-item" draggable="true" ondragstart="drag(event)">Switching Spells (تعاويذ التبديل)</div>
+            <div class="pyramid-item pyramid-item-level3 spell-item" draggable="true" ondragstart="drag(event)">Cross-Species Transfiguration (التحول بين الأنواع)</div>
+            <div class="pyramid-item pyramid-item-level3 spell-item" draggable="true" ondragstart="drag(event)">Partial Transfiguration (التحول الجزئي)</div>
+            <div class="pyramid-item pyramid-item-level3 spell-item" draggable="true" ondragstart="drag(event)">Animate ↔ Inanimate Transformations (التحولات بين الجماد والكائنات الحية)</div>
+            <div class="pyramid-item pyramid-item-level3 spell-item" draggable="true" ondragstart="drag(event)">Evanesco (تعويذة الإخفاء)</div>
+            <div class="pyramid-item pyramid-item-level3 spell-item" draggable="true" ondragstart="drag(event)">Avis (استحضار الطيور)</div>
+            <div class="pyramid-item pyramid-item-level3 spell-item" draggable="true" ondragstart="drag(event)">Orchideous (استحضار الزهور)</div>
+            <div class="pyramid-item pyramid-item-level3 spell-item" draggable="true" ondragstart="drag(event)">Serpensortia (استحضار الأفاعي)</div>
+            <div class="pyramid-item pyramid-item-level3 spell-item" draggable="true" ondragstart="drag(event)">Inanimatus Conjurus (استحضار الكائنات غير الحية)</div>
+            <div class="pyramid-item pyramid-item-level3 spell-item" draggable="true" ondragstart="drag(event)">Reparifarge (تعويذة إعادة الشكل)</div>
+        </div>
+
+        <!-- Spell Information Feature -->
+        <div class="gemini-feature-container">
+            <h2 class="gemini-heading">معلومات عن التعويذات ✨</h2>
+            <input type="text" id="spellInput" class="gemini-input" placeholder="اكتب اسم التعويذة هنا (مثال: Evanesco)" ondrop="drop(event)" ondragover="allowDrop(event)">
+            <button id="spellButton" class="gemini-button">اكتشف سحر التعويذة</button>
+            <div id="spellResult" class="gemini-result-box">
+                <p>سيظهر شرح التعويذة السحري هنا...</p>
+            </div>
+            <button id="spellSpeakButton" class="speak-button" disabled>اقرأ الشرح بصوت عالٍ 🗣️</button>
+        </div>
+
+        <!-- General Explanation Feature -->
+        <div class="gemini-feature-container" id="explanationSection">
+            <h2 class="gemini-heading">شرح الأسباب والمفاهيم 🦉</h2>
+            <textarea id="explanationInput" class="gemini-textarea" placeholder="اكتب سؤالك أو الموضوع الذي تود معرفة أسبابه..." rows="3" ondrop="drop(event)" ondragover="allowDrop(event)"></textarea>
+            <button id="explanationButton" class="gemini-button">اطلب شرحاً</button>
+            <div id="explanationResult" class="gemini-result-box">
+                <p>سيظهر الشرح هنا...</p>
+            </div>
+            <button id="explanationSpeakButton" class="speak-button" disabled>اقرأ الشرح بصوت عالٍ 🗣️</button>
+        </div>
+
+        <!-- Spell Comparison Feature -->
+        <div class="gemini-feature-container">
+            <h2 class="gemini-heading">مقارنة بين التعويذات ✨</h2>
+            <input type="text" id="compareSpellInput1" class="gemini-input" placeholder="التعويذة الأولى (مثال: Avis)" ondrop="drop(event)" ondragover="allowDrop(event)">
+            <input type="text" id="compareSpellInput2" class="gemini-input" placeholder="التعويذة الثانية (مثال: Orchideous)" ondrop="drop(event)" ondragover="allowDrop(event)">
+            <button id="compareSpellsButton" class="gemini-button">قارن التعويذات</button>
+            <div id="compareSpellsResult" class="gemini-result-box">
+                <p>سيظهر نتيجة المقارنة هنا...</p>
+            </div>
+            <button id="comparisonSpeakButton" class="speak-button" disabled>اقرأ الشرح بصوت عالٍ 🗣️</button>
+        </div>
+
+        <!-- General Search Feature -->
+        <div class="gemini-feature-container">
+            <h2 class="gemini-heading">ابحث عن أي شيء آخر 🔎</h2>
+            <textarea id="generalInput" class="gemini-textarea" placeholder="اكتب موضوع البحث هنا..." rows="3"></textarea>
+            <button id="generalButton" class="gemini-button">ابحث الآن</button>
+            <div id="generalResult" class="gemini-result-box">
+                <p>ستظهر نتائج بحثك هنا...</p>
+            </div>
+            <button id="generalSpeakButton" class="speak-button" disabled>اقرأ النتائج بصوت عالٍ 🗣️</button>
+        </div>
+
+        <!-- User Data Section -->
+        <div class="gemini-feature-container">
+            <h2 class="gemini-heading">المفضلة الشخصية ✨</h2>
+            <p class="text-xs text-gray-400">بياناتك محفوظة تلقائياً ولا تحتاج إلى تسجيل دخول. هذا هو رقمك التعريفي الفريد:</p>
+            <p id="userIdDisplay" class="font-mono text-sm text-gray-400 word-break break-all"></p>
+            <input type="text" id="favSpellInput" class="gemini-input mt-4" placeholder="اسم التعويذة المفضلة">
+            <textarea id="favSpellNote" class="gemini-textarea" placeholder="اكتب ملاحظة شخصية عن سبب تفضيلها..." rows="2"></textarea>
+            <button id="saveFavSpellButton" class="gemini-button">حفظ</button>
+            <button id="deleteFavSpellButton" class="delete-button">مسح المفضلة</button>
+            <div id="favSpellResult" class="gemini-result-box">
+                <p>تعويذتك المفضلة ستظهر هنا بعد الحفظ.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase Scripts -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot, collection, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // =================================================================================
+            // ===================  إعدادات المشروع للنشر العام (مهم جداً) ====================
+            // =================================================================================
+            // لجعل هذا المشروع يعمل عند مشاركته مع الآخرين أو رفعه على موقعك الخاص،
+            // يجب استبدال القيم "النائبة" أدناه بقيم حقيقية من حساباتك.
+            // 1. أنشئ مشروعاً جديداً على موقع Firebase (firebase.google.com).
+            // 2. في إعدادات المشروع، ابحث عن "SDK setup and configuration" وانسخ كائن الإعدادات.
+            // 3. أنشئ مفتاح API جديداً من Google AI Studio (aistudio.google.com).
+
+            // الصق إعدادات Firebase هنا:
+            const userFirebaseConfig = {
+                apiKey: "YOUR_FIREBASE_API_KEY",
+                authDomain: "YOUR_PROJECT.firebaseapp.com",
+                projectId: "YOUR_PROJECT_ID",
+                storageBucket: "YOUR_PROJECT.appspot.com",
+                messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+                appId: "YOUR_APP_ID"
+            };
+
+            // الصق مفتاح Gemini API هنا:
+            const userGeminiApiKey = "YOUR_GEMINI_API_KEY";
+
+            // =================================================================================
+            // ============= نهاية قسم الإعدادات (لا تقم بتعديل الكود أدناه) ============
+            // =================================================================================
+
+            // UI Elements
+            const spellInput = document.getElementById('spellInput');
+            const spellButton = document.getElementById('spellButton');
+            const spellResult = document.getElementById('spellResult');
+            const spellSpeakButton = document.getElementById('spellSpeakButton');
+
+            const explanationInput = document.getElementById('explanationInput');
+            const explanationButton = document.getElementById('explanationButton');
+            const explanationResult = document.getElementById('explanationResult');
+            const explanationSpeakButton = document.getElementById('explanationSpeakButton');
+
+            const compareSpellInput1 = document.getElementById('compareSpellInput1');
+            const compareSpellInput2 = document.getElementById('compareSpellInput2');
+            const compareSpellsButton = document.getElementById('compareSpellsButton');
+            const compareSpellsResult = document.getElementById('compareSpellsResult');
+            const comparisonSpeakButton = document.getElementById('comparisonSpeakButton');
+
+            const generalInput = document.getElementById('generalInput');
+            const generalButton = document.getElementById('generalButton');
+            const generalResult = document.getElementById('generalResult');
+            const generalSpeakButton = document.getElementById('generalSpeakButton');
+
+            const favSpellInput = document.getElementById('favSpellInput');
+            const favSpellNote = document.getElementById('favSpellNote');
+            const saveFavSpellButton = document.getElementById('saveFavSpellButton');
+            const deleteFavSpellButton = document.getElementById('deleteFavSpellButton');
+            const favSpellResult = document.getElementById('favSpellResult');
+            const statusDisplay = document.getElementById('statusDisplay');
+
+            const infoPopup = document.getElementById('infoPopup');
+            const pyramidItems = document.querySelectorAll('.pyramid-item');
+            
+            let isSpeaking = false;
+            let db, auth, userId;
+            
+            const isDevEnvironment = typeof window.__firebase_config !== 'undefined';
+
+            const firebaseConfig = isDevEnvironment ? JSON.parse(window.__firebase_config) : userFirebaseConfig;
+            const apiKey = isDevEnvironment ? "" : userGeminiApiKey;
+            const initialAuthToken = isDevEnvironment ? window.__initial_auth_token : null;
+            const appId = isDevEnvironment ? window.__app_id : 'default-app-id';
+
+            const crypto = window.crypto;
+            
+            // Check for required configuration if not in dev environment
+            if (!isDevEnvironment && (firebaseConfig.apiKey === "YOUR_FIREBASE_API_KEY" || apiKey === "YOUR_GEMINI_API_KEY")) {
+                statusDisplay.textContent = 'خطأ: إعدادات المشروع غير مكتملة. يرجى مراجعة التعليمات في الكود لوضع مفاتيح Firebase و Gemini.';
+                statusDisplay.classList.remove('hidden');
+                console.error("Firebase config or Gemini API key are placeholders. Please add your actual credentials to the script.");
+                return; // Stop execution if config is missing for public use
+            }
+
+            // Initialize Firebase
+            try {
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+            } catch (error) {
+                console.error("Firebase initialization error:", error);
+                statusDisplay.textContent = `خطأ في إعداد Firebase: ${error.message}`;
+                statusDisplay.classList.remove('hidden');
+                return;
+            }
+
+            // Listen for Auth State Changes
+            onAuthStateChanged(auth, async (user) => {
+                if (user) {
+                    userId = user.uid;
+                    document.getElementById('userIdDisplay').textContent = userId;
+                    const userDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'user_favorites', userId);
+                    onSnapshot(userDocRef, (docSnap) => {
+                        if (docSnap.exists()) {
+                            const data = docSnap.data();
+                            favSpellResult.innerHTML = `
+                                <h3 class="font-bold text-lg mb-2">تعويذتك المفضلة:</h3>
+                                <p><strong>التعويذة:</strong> ${data.spell}</p>
+                                <p><strong>الملاحظة:</strong> ${data.note}</p>
+                            `;
+                        } else {
+                            favSpellResult.innerHTML = `<p>لم تقم بحفظ تعويذة مفضلة بعد.</p>`;
+                        }
+                    }, (error) => {
+                        console.error("Error listening to favorites:", error);
+                        favSpellResult.innerHTML = `<p style="color:red;">حدث خطأ أثناء تحميل البيانات.</p>`;
+                    });
+
+                } else {
+                    try {
+                        if (initialAuthToken) {
+                            await signInWithCustomToken(auth, initialAuthToken);
+                        } else {
+                            await signInAnonymously(auth);
+                        }
+                    } catch (error) {
+                        console.error("Firebase Auth error:", error);
+                        statusDisplay.textContent = `خطأ في المصادقة: ${error.message}`;
+                        statusDisplay.classList.remove('hidden');
+                    }
+                }
+            });
+
+            const textApiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+            const ttsApiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+
+            // Helper function to show a loading state
+            function showLoading(resultBox, button) {
+                resultBox.innerHTML = '<p class="loading">جارٍ البحث عن المعلومات... 🧙‍♂️</p>';
+                button.disabled = true;
+            }
+
+            // Helper function to hide the loading state
+            function hideLoading(button) {
+                button.disabled = false;
+            }
+
+            // Function to handle API calls with exponential backoff
+            async function fetchWithRetry(url, payload, retries = 3, delay = 1000) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        if (response.status === 429 && retries > 0) {
+                            console.warn(`Rate limit exceeded. Retrying in ${delay}ms...`);
+                            await new Promise(res => setTimeout(res, delay));
+                            return fetchWithRetry(url, payload, retries - 1, delay * 2);
+                        }
+                        throw new Error(`API error: ${response.statusText}`);
+                    }
+                    return await response.json();
+                } catch (error) {
+                    console.error('Fetch error:', error);
+                    return null;
+                }
+            }
+
+            // Function to convert PCM audio data to a WAV blob
+            function pcmToWav(pcm16, sampleRate) {
+                const numChannels = 1;
+                const bytesPerSample = 2;
+                const blockAlign = numChannels * bytesPerSample;
+                const byteRate = sampleRate * blockAlign;
+
+                const wavHeader = new ArrayBuffer(44);
+                const view = new DataView(wavHeader);
+
+                // RIFF chunk
+                writeString(view, 0, 'RIFF');
+                view.setUint32(4, 36 + pcm16.length * bytesPerSample, true);
+                writeString(view, 8, 'WAVE');
+
+                // fmt chunk
+                writeString(view, 12, 'fmt ');
+                view.setUint32(16, 16, true);
+                view.setUint16(20, 1, true); // PCM format
+                view.setUint16(22, numChannels, true);
+                view.setUint32(24, sampleRate, true);
+                view.setUint32(28, byteRate, true);
+                view.setUint16(32, blockAlign, true);
+                view.setUint16(34, bytesPerSample * 8, true); // bits per sample
+
+                // data chunk
+                writeString(view, 36, 'data');
+                view.setUint32(40, pcm16.length * bytesPerSample, true);
+
+                const dataBlob = new Blob([wavHeader, pcm16], { type: 'audio/wav' });
+                return dataBlob;
+            }
+
+            function writeString(view, offset, string) {
+                for (let i = 0; i < string.length; i++) {
+                    view.setUint8(offset + i, string.charCodeAt(i));
+                }
+            }
+
+            // Function for Text-to-Speech using Gemini API
+            async function speakWithGemini(textToSpeak, button) {
+                if (isSpeaking) {
+                    return;
+                }
+                isSpeaking = true;
+                button.disabled = true;
+                button.textContent = 'جارٍ التحضير... ⏳';
+
+                const payload = {
+                    contents: [{
+                        parts: [{ text: textToSpeak }]
+                    }],
+                    generationConfig: {
+                        responseModalities: ["AUDIO"],
+                        speechConfig: {
+                            voiceConfig: {
+                                prebuiltVoiceConfig: { voiceName: "Puck" }
+                            }
+                        }
+                    },
+                    model: "gemini-2.5-flash-preview-tts"
+                };
+
+                try {
+                    const response = await fetchWithRetry(ttsApiUrl, payload);
+                    if (!response || !response.candidates || response.candidates.length === 0) {
+                        throw new Error("Invalid TTS response from API.");
+                    }
+                    const audioPart = response.candidates[0].content.parts[0];
+                    const audioData = audioPart.inlineData.data;
+                    const mimeType = audioPart.inlineData.mimeType;
+                    const base64ToArrayBuffer = (base64) => {
+                        const binaryString = window.atob(base64);
+                        const len = binaryString.length;
+                        const bytes = new Uint8Array(len);
+                        for (let i = 0; i < len; i++) {
+                            bytes[i] = binaryString.charCodeAt(i);
+                        }
+                        return bytes.buffer;
+                    };
+                    const pcmData = base64ToArrayBuffer(audioData);
+                    const pcm16 = new Int16Array(pcmData);
+                    const sampleRateMatch = mimeType.match(/rate=(\d+)/);
+                    if (!sampleRateMatch) {
+                        throw new Error("Could not find sample rate in MIME type.");
+                    }
+                    const sampleRate = parseInt(sampleRateMatch[1], 10);
+                    const wavBlob = pcmToWav(pcm16, sampleRate);
+                    const audioUrl = URL.createObjectURL(wavBlob);
+                    const audio = new Audio(audioUrl);
+
+                    audio.onended = () => {
+                        button.disabled = false;
+                        button.textContent = 'اقرأ الشرح بصوت عالٍ 🗣️';
+                        isSpeaking = false;
+                    };
+
+                    audio.onerror = () => {
+                        button.disabled = false;
+                        button.textContent = 'حدث خطأ في التشغيل';
+                        isSpeaking = false;
+                    };
+                    audio.play();
+                } catch (error) {
+                    console.error('Error with TTS:', error);
+                    button.disabled = false;
+                    button.textContent = 'حدث خطأ 😞';
+                    isSpeaking = false;
+                }
+            }
+
+            // --- Gemini API Call Functions ---
+            async function getSpellInfo(query) {
+                const systemPrompt = "أنت معلم سحر في هوجورتس. قم بتقديم شرح موجز جداً ومباشر لأي تعويذة سحرية أو مفهوم في عالم هاري بوتر، مع التركيز على علم التحوّل. أجب باللغة العربية بأسلوب واضح وودود. اجعل الشرح مختصراً جداً ومباشراً قدر الإمكان.";
+                const userQuery = `اشرح لي بالتفصيل عن: ${query}`;
+                const payload = {
+                    contents: [{ parts: [{ text: userQuery }] }],
+                    systemInstruction: { parts: [{ text: systemPrompt }] },
+                };
+                try {
+                    const response = await fetchWithRetry(textApiUrl, payload);
+                    if (!response || !response.candidates || response.candidates.length === 0) {
+                        return 'حدث خطأ في جلب البيانات. يرجى المحاولة مرة أخرى.';
+                    }
+                    return response.candidates[0].content.parts[0].text || 'عذراً، لم أجد معلومات. يرجى تجربة اسم آخر.';
+                } catch (e) {
+                    console.error("Error in getSpellInfo:", e);
+                    return 'حدث خطأ غير متوقع. يرجى التحقق من اتصالك بالإنترنت.';
+                }
+            }
+
+            async function getExplanation(query) {
+                const systemPrompt = "أنت مدرس سحر متخصص في شرح الأسباب والمفاهيم المعقدة وراء تعاويذ ومفاهيم عالم هاري بوتر، خاصةً في علم التحوّل. أجب باللغة العربية بطريقة مبسطة ومناسبة للطلاب. اجعل الشرح موجزاً جداً لا يتجاوز بضعة أسطر.";
+                const userQuery = `اشرح الأسباب والمفاهيم وراء: ${query}`;
+                const payload = {
+                    contents: [{ parts: [{ text: userQuery }] }],
+                    systemInstruction: { parts: [{ text: systemPrompt }] },
+                };
+                try {
+                    const response = await fetchWithRetry(textApiUrl, payload);
+                    if (!response || !response.candidates || response.candidates.length === 0) {
+                        return 'حدث خطأ في جلب البيانات. يرجى المحاولة مرة أخرى.';
+                    }
+                    return response.candidates[0].content.parts[0].text || 'عذراً، لا يوجد شرح. يرجى تجربة موضوع آخر.';
+                } catch (e) {
+                    console.error("Error in getExplanation:", e);
+                    return 'حدث خطأ غير متوقع. يرجى التحقق من اتصالك بالإنترنت.';
+                }
+            }
+
+            async function getComparison(spell1, spell2) {
+                const systemPrompt = "أنت خبير في علم التحوّل، قم بعمل مقارنة واضحة ومفصلة بين تعويذتين أو مفهومين من عالم هاري بوتر. ركز على أوجه التشابه والاختلاف في الاستخدام والنتيجة. أجب باللغة العربية.";
+                const userQuery = `قارن بين ${spell1} و ${spell2}`;
+                const payload = {
+                    contents: [{ parts: [{ text: userQuery }] }],
+                    systemInstruction: { parts: [{ text: systemPrompt }] },
+                };
+                try {
+                    const response = await fetchWithRetry(textApiUrl, payload);
+                    if (!response || !response.candidates || response.candidates.length === 0) {
+                        return 'حدث خطأ في جلب البيانات. يرجى المحاولة مرة أخرى.';
+                    }
+                    return response.candidates[0].content.parts[0].text || 'عذراً، لا يمكنني مقارنة هذه التعويذات. يرجى التأكد من كتابة الأسماء بشكل صحيح.';
+                } catch (e) {
+                    console.error("Error in getComparison:", e);
+                    return 'حدث خطأ غير متوقع. يرجى التحقق من اتصالك بالإنترنت.';
+                }
+            }
+
+            async function getGeneralSearch(query) {
+                const systemPrompt = "أنت مساعد ذكي ومطلع على عالم هاري بوتر. قم بالبحث عن أي معلومات يطلبها المستخدم وقدم له ملخصاً موجزاً ومفيداً باللغة العربية. اجعل الإجابة مباشرة ومركزة على النتائج التي تحصل عليها من البحث.";
+                const userQuery = query;
+                const payload = {
+                    contents: [{ parts: [{ text: userQuery }] }],
+                    systemInstruction: { parts: [{ text: systemPrompt }] },
+                    tools: [{ "google_search": {} }],
+                };
+                try {
+                    const response = await fetchWithRetry(textApiUrl, payload);
+                    if (!response || !response.candidates || response.candidates.length === 0) {
+                        return 'حدث خطأ في جلب البيانات. يرجى المحاولة مرة أخرى.';
+                    }
+                    return response.candidates[0].content.parts[0].text || 'عذراً، لم أجد نتائج لبحثك. يرجى المحاولة بكلمات مختلفة.';
+                } catch (e) {
+                    console.error("Error in getGeneralSearch:", e);
+                    return 'حدث خطأ غير متوقع. يرجى التحقق من اتصالك بالإنترنت.';
+                }
+            }
+
+            // --- Event Listeners ---
+            spellButton.addEventListener('click', async () => {
+                const query = spellInput.value.trim();
+                if (query) {
+                    showLoading(spellResult, spellButton);
+                    const resultText = await getSpellInfo(query);
+                    spellResult.innerHTML = `<p>${resultText}</p>`;
+                    hideLoading(spellButton);
+                    if (resultText !== 'عذراً، لم أجد معلومات. يرجى تجربة اسم آخر.') {
+                        spellSpeakButton.disabled = false;
+                    }
+                }
+            });
+
+            explanationButton.addEventListener('click', async () => {
+                const query = explanationInput.value.trim();
+                if (query) {
+                    showLoading(explanationResult, explanationButton);
+                    const resultText = await getExplanation(query);
+                    explanationResult.innerHTML = `<p>${resultText}</p>`;
+                    hideLoading(explanationButton);
+                    if (resultText !== 'عذراً، لا يوجد شرح. يرجى تجربة موضوع آخر.') {
+                        explanationSpeakButton.disabled = false;
+                    }
+                }
+            });
+
+            compareSpellsButton.addEventListener('click', async () => {
+                const spell1 = compareSpellInput1.value.trim();
+                const spell2 = compareSpellInput2.value.trim();
+                if (spell1 && spell2) {
+                    showLoading(compareSpellsResult, compareSpellsButton);
+                    const resultText = await getComparison(spell1, spell2);
+                    compareSpellsResult.innerHTML = `<p>${resultText}</p>`;
+                    hideLoading(compareSpellsButton);
+                    if (resultText !== 'عذراً، لا يمكنني مقارنة هذه التعويذات. يرجى التأكد من كتابة الأسماء بشكل صحيح.') {
+                        comparisonSpeakButton.disabled = false;
+                    }
+                }
+            });
+
+            generalButton.addEventListener('click', async () => {
+                const query = generalInput.value.trim();
+                if (query) {
+                    showLoading(generalResult, generalButton);
+                    const resultText = await getGeneralSearch(query);
+                    generalResult.innerHTML = `<p>${resultText}</p>`;
+                    hideLoading(generalButton);
+                    if (resultText !== 'عذراً، لم أجد نتائج لبحثك. يرجى المحاولة بكلمات مختلفة.') {
+                        generalSpeakButton.disabled = false;
+                    }
+                }
+            });
+
+            spellSpeakButton.addEventListener('click', () => {
+                const textToSpeak = spellResult.textContent.replace('سيظهر شرح التعويذة السحري هنا...', '').trim();
+                if (textToSpeak) {
+                    speakWithGemini(textToSpeak, spellSpeakButton);
+                }
+            });
+
+            explanationSpeakButton.addEventListener('click', () => {
+                const textToSpeak = explanationResult.textContent.replace('سيظهر الشرح هنا...', '').trim();
+                if (textToSpeak) {
+                    speakWithGemini(textToSpeak, explanationSpeakButton);
+                }
+            });
+
+            comparisonSpeakButton.addEventListener('click', () => {
+                const textToSpeak = compareSpellsResult.textContent.replace('سيظهر نتيجة المقارنة هنا...', '').trim();
+                if (textToSpeak) {
+                    speakWithGemini(textToSpeak, comparisonSpeakButton);
+                }
+            });
+
+            generalSpeakButton.addEventListener('click', () => {
+                const textToSpeak = generalResult.textContent.replace('ستظهر نتائج بحثك هنا...', '').trim();
+                if (textToSpeak) {
+                    speakWithGemini(textToSpeak, generalSpeakButton);
+                }
+            });
+            
+            // --- Firestore Functions ---
+            saveFavSpellButton.addEventListener('click', async () => {
+                if (!userId) {
+                    favSpellResult.innerHTML = `<p style="color:red;">خطأ: لم يتم المصادقة على المستخدم. يرجى إعادة تحميل الصفحة.</p>`;
+                    return;
+                }
+                const spell = favSpellInput.value.trim();
+                const note = favSpellNote.value.trim();
+                if (!spell || !note) {
+                    favSpellResult.innerHTML = `<p style="color:red;">الرجاء إدخال اسم التعويذة والملاحظة.</p>`;
+                    return;
+                }
+                const userDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'user_favorites', userId);
+                try {
+                    await setDoc(userDocRef, { spell, note });
+                    favSpellResult.innerHTML = `<p style="color:green;">تم حفظ تعويذتك المفضلة بنجاح!</p>`;
+                } catch (e) {
+                    console.error("Error saving document: ", e);
+                    favSpellResult.innerHTML = `<p style="color:red;">حدث خطأ أثناء الحفظ: ${e.message}</p>`;
+                }
+            });
+
+            deleteFavSpellButton.addEventListener('click', async () => {
+                if (!userId) {
+                    favSpellResult.innerHTML = `<p style="color:red;">خطأ: لم يتم المصادقة على المستخدم. يرجى إعادة تحميل الصفحة.</p>`;
+                    return;
+                }
+                const userDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'user_favorites', userId);
+                try {
+                    await deleteDoc(userDocRef);
+                    favSpellResult.innerHTML = `<p style="color:green;">تم مسح المفضلة بنجاح!</p>`;
+                } catch (e) {
+                    console.error("Error deleting document: ", e);
+                    favSpellResult.innerHTML = `<p style="color:red;">حدث خطأ أثناء المسح: ${e.message}</p>`;
+                }
+            });
+            
+            // --- Drag and Drop Functions ---
+            window.allowDrop = function(event) {
+                event.preventDefault();
+            };
+            
+            window.drag = function(event) {
+                // Get the first word of the text, which is the English spell name
+                const spellName = event.target.textContent.split(' ')[0];
+                event.dataTransfer.setData("text", spellName);
+            };
+
+            window.drop = function(event) {
+                event.preventDefault();
+                const data = event.dataTransfer.getData("text");
+                event.target.value = data;
+            };
+
+            // --- Pyramid Click Handler ---
+            // Now, clicking a pyramid item will also trigger the search buttons
+            pyramidItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const text = item.textContent.trim();
+                    spellInput.value = text;
+                    explanationInput.value = text;
+                    spellButton.click(); // Automatically trigger the search
+                    explanationButton.click(); // Automatically trigger the explanation search
+                });
+            });
+
+            // --- Info Popup Toggle ---
+            window.toggleInfo = function() {
+                infoPopup.style.display = infoPopup.style.display === 'block' ? 'none' : 'block';
+            };
+        });
+    </script>
+</body>
+
+</html>
+
